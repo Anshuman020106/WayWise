@@ -1,0 +1,131 @@
+{
+  "project": {
+    "name": "projects/2975542531164589811",
+    "title": "Dynamic Day Itinerary",
+    "visibility": "PUBLIC",
+    "createTime": "2026-08-20T14:35:22.952380Z",
+    "updateTime": "2026-08-20T15:14:33.743472Z",
+    "projectType": "TEXT_TO_UI_PRO",
+    "origin": "STITCH",
+    "deviceType": "DESKTOP"
+  },
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "INTER",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#0d5e6b",
+    "headlineFont": "INTER",
+    "bodyFont": "INTER",
+    "labelFont": "INTER",
+    "namedColors": {
+      "primary": "#004550",
+      "primary_container": "#0d5e6b",
+      "on_primary": "#ffffff",
+      "secondary": "#5c5f60",
+      "secondary_container": "#e1e3e4",
+      "tertiary": "#3b3f41",
+      "tertiary_container": "#525659",
+      "surface": "#f7f9ff",
+      "surface_container": "#ebeef3",
+      "on_surface": "#181c20",
+      "on_surface_variant": "#3f484b",
+      "background": "#f7f9ff",
+      "on_background": "#181c20",
+      "outline": "#6f797b",
+      "outline_variant": "#bfc8cb",
+      "error": "#ba1a1a",
+      "error_container": "#ffdad6"
+    },
+    "overridePrimaryColor": "#0d5e6b",
+    "overrideSecondaryColor": "#f8f9fa",
+    "overrideTertiaryColor": "#e9ecef",
+    "overrideNeutralColor": "#212529",
+    "spacingScale": 2,
+    "typography": {
+      "headline-xl": { "fontFamily": "Inter", "fontSize": "40px", "fontWeight": "700", "lineHeight": "48px", "letterSpacing": "-0.02em" },
+      "headline-lg": { "fontFamily": "Inter", "fontSize": "32px", "fontWeight": "600", "lineHeight": "40px", "letterSpacing": "-0.01em" },
+      "headline-md": { "fontFamily": "Inter", "fontSize": "24px", "fontWeight": "600", "lineHeight": "32px" },
+      "headline-sm": { "fontFamily": "Inter", "fontSize": "20px", "fontWeight": "600", "lineHeight": "28px" },
+      "body-lg": { "fontFamily": "Inter", "fontSize": "18px", "fontWeight": "400", "lineHeight": "28px" },
+      "body-md": { "fontFamily": "Inter", "fontSize": "16px", "fontWeight": "400", "lineHeight": "24px" },
+      "body-sm": { "fontFamily": "Inter", "fontSize": "14px", "fontWeight": "400", "lineHeight": "20px" },
+      "label-md": { "fontFamily": "Inter", "fontSize": "14px", "fontWeight": "600", "lineHeight": "16px", "letterSpacing": "0.05em" },
+      "label-sm": { "fontFamily": "Inter", "fontSize": "12px", "fontWeight": "500", "lineHeight": "14px" },
+      "headline-xl-mobile": { "fontFamily": "Inter", "fontSize": "30px", "fontWeight": "700", "lineHeight": "38px" },
+      "headline-lg-mobile": { "fontFamily": "Inter", "fontSize": "24px", "fontWeight": "600", "lineHeight": "32px" }
+    },
+    "spacing": {
+      "unit": "8px",
+      "container-padding": "32px",
+      "gutter": "24px",
+      "stack-sm": "12px",
+      "stack-md": "24px",
+      "stack-lg": "48px",
+      "timeline-offset": "64px"
+    },
+    "rounded": {
+      "sm": "0.25rem",
+      "DEFAULT": "0.5rem",
+      "md": "0.75rem",
+      "lg": "1rem",
+      "xl": "1.5rem",
+      "full": "9999px"
+    }
+  },
+  "screens": [
+    {
+      "id": "f432abb548844f2db6d7512936e8265d",
+      "title": "WayWise Trip Planner Flow",
+      "deviceType": "MOBILE",
+      "width": "390",
+      "height": "884",
+      "htmlFile": "html/01-waywise-trip-planner-flow.html",
+      "screenshotFile": null
+    },
+    {
+      "id": "94ebebd134fc498595b4e0cba5ff5186",
+      "title": "Trip Setup - WayWise Fixes",
+      "deviceType": "DESKTOP",
+      "width": "2560",
+      "height": "2254",
+      "htmlFile": "html/02-trip-setup-waywise-fixes.html",
+      "screenshotFile": "screenshots/02-trip-setup-waywise-fixes.png"
+    },
+    {
+      "id": "fcce9fcc3d5840799d359af8b7ffdbaf",
+      "title": "Add Places - Real Time Trip Planner",
+      "deviceType": "DESKTOP",
+      "width": "2560",
+      "height": "2280",
+      "htmlFile": "html/03-add-places-real-time-trip-planner.html",
+      "screenshotFile": "screenshots/03-add-places-real-time-trip-planner.png"
+    },
+    {
+      "id": "5815e6870a3e441fb571cce809cdbc56",
+      "title": "Trip Memory - Real Time Trip Planner",
+      "deviceType": "DESKTOP",
+      "width": "2560",
+      "height": "3300",
+      "htmlFile": "html/04-trip-memory-real-time-trip-planner.html",
+      "screenshotFile": "screenshots/04-trip-memory-real-time-trip-planner.png"
+    },
+    {
+      "id": "997cbc12c7be4fcca84e792a32263c7e",
+      "title": "Live Trip - Dynamic WayWise",
+      "deviceType": "DESKTOP",
+      "width": "2560",
+      "height": "2048",
+      "htmlFile": "html/05-live-trip-dynamic-waywise.html",
+      "screenshotFile": "screenshots/05-live-trip-dynamic-waywise.png"
+    },
+    {
+      "id": "99e4d49438d1498e9a1b0738aa8f94ff",
+      "title": "Landing - Real Time Trip Planner",
+      "deviceType": "DESKTOP",
+      "width": "2560",
+      "height": "2048",
+      "htmlFile": "html/06-landing-real-time-trip-planner.html",
+      "screenshotFile": "screenshots/06-landing-real-time-trip-planner.png"
+    }
+  ]
+}

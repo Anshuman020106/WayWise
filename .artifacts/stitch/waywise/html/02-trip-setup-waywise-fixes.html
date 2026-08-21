@@ -1,0 +1,261 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Compass - Plan Trip</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f1f4f9",
+                        "surface-dim": "#d7dadf",
+                        "on-primary-fixed": "#001f25",
+                        "outline-variant": "#bfc8cb",
+                        "on-background": "#181c20",
+                        "background": "#f7f9ff",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "secondary-container": "#e1e3e4",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-primary-container": "#93d5e4",
+                        "primary": "#004550",
+                        "secondary": "#5c5f60",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#8ed1e0",
+                        "primary-container": "#0d5e6b",
+                        "on-secondary-fixed": "#191c1d",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#626566",
+                        "outline": "#6f797b",
+                        "on-tertiary-container": "#c8cbce",
+                        "tertiary-fixed": "#e0e3e6",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#454748",
+                        "on-surface-variant": "#3f484b",
+                        "surface-variant": "#e0e3e8",
+                        "surface": "#f7f9ff",
+                        "secondary-fixed": "#e1e3e4",
+                        "surface-container-high": "#e5e8ee",
+                        "surface-container-highest": "#e0e3e8",
+                        "on-tertiary-fixed": "#181c1e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ebeef3",
+                        "tertiary-container": "#525659",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1d6774",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-surface": "#181c20",
+                        "primary-fixed": "#aaedfc",
+                        "inverse-surface": "#2d3135",
+                        "tertiary": "#3b3f41",
+                        "inverse-primary": "#8ed1e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "stack-lg": "48px",
+                        "timeline-offset": "64px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    },
+                    boxShadow: {
+                        'level-1': '0px 4px 20px rgba(0, 0, 0, 0.04)',
+                        'level-2': '0px 8px 30px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .chip-selected {
+            background-color: #004550; /* primary */
+            color: #ffffff; /* on-primary */
+            border-color: #004550;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-sm docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-container-padding h-20 max-w-[1200px] mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<span class="text-headline-lg font-headline-lg text-primary tracking-tight">WayWise</span>
+</div>
+<!-- Navigation Links (Web) -->
+<nav class="hidden md:flex gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-bold font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Plan Trip</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Current Trip</a>
+<a class="text-on-surface-variant font-medium font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Trip Memory</a>
+</nav>
+<!-- Trailing Action -->
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                New Trip
+            </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1200px] mx-auto px-container-padding py-stack-lg md:py-16">
+<div class="mb-stack-lg text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl md:text-headline-xl text-primary mb-2">Design Your Journey</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Set your parameters to craft the perfect effortless exploration.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Setup Form Column -->
+<div class="lg:col-span-5 flex flex-col gap-stack-md">
+<!-- Location -->
+<div class="bg-surface p-6 rounded-[16px] shadow-level-1 border border-outline-variant/30">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Starting Point</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full bg-[#F1F3F5] border-transparent focus:border-primary focus:bg-white rounded-lg pl-10 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 transition-colors" placeholder="Enter city or address" type="text">
+</div>
+<button class="mt-3 flex items-center gap-2 text-primary hover:text-primary-container font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+                        Use Current Location
+                    </button>
+</div>
+<!-- Time Available -->
+<div class="bg-surface p-6 rounded-[16px] shadow-level-1 border border-outline-variant/30">
+<label class="block font-label-md text-label-md text-on-surface mb-4">Available Time</label>
+<div class="flex flex-col sm:flex-row gap-4">
+<div class="flex-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Start Time</label>
+<input class="w-full bg-[#F1F3F5] border-transparent focus:border-primary focus:bg-white rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface transition-colors" type="time" value="10:00">
+</div>
+<div class="flex-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">End Time</label>
+<input class="w-full bg-[#F1F3F5] border-transparent focus:border-primary focus:bg-white rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface transition-colors" type="time" value="20:00">
+</div>
+</div>
+</div>
+<!-- Interests -->
+<div class="bg-surface p-6 rounded-[16px] shadow-level-1 border border-outline-variant/30 bg-surface-container-lowest">
+<div class="flex justify-between items-center mb-4">
+<label class="block font-label-md text-label-md text-on-surface">Interests</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Select multiple</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<!-- Chips -->
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md hover:bg-surface-container transition-colors chip-selected bg-primary-container text-on-primary">Forts</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md hover:bg-surface-container transition-colors chip-selected bg-primary-container text-on-primary">Food</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors bg-white">Shopping</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors bg-white">Photography</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant font-label-md text-label-md hover:bg-surface-container transition-colors chip-selected bg-primary-container text-on-primary">Nature</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors bg-white">History</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors bg-white">Culture</button>
+</div>
+</div>
+</div>
+<!-- Planning Options Column -->
+<div class="lg:col-span-7 flex flex-col gap-stack-md mt-8 lg:mt-0">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2 hidden lg:block">Planning Options</h2>
+<!-- Option 1: Recommend -->
+<div class="bg-surface rounded-[16px] p-8 shadow-level-1 border border-outline-variant/30 hover:shadow-level-2 transition-shadow group relative overflow-hidden flex flex-col h-full min-h-[240px] justify-between cursor-pointer">
+<!-- Decorative BG Element -->
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">explore</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Recommend Places</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Suggest suitable places based on my interests and available time. Let WayWise craft the perfect serene itinerary for you.</p>
+</div>
+<div class="relative z-10 mt-8 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
+                            Recommend Places
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Option 2: I Have Places -->
+<div class="bg-surface rounded-[16px] p-8 shadow-level-1 border border-outline-variant/30 hover:shadow-level-2 transition-shadow group relative overflow-hidden flex flex-col h-full min-h-[240px] justify-between cursor-pointer">
+<!-- Decorative BG Element -->
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-secondary-container/30 rounded-full blur-2xl group-hover:bg-secondary-container/50 transition-colors"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">map</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">I Have Places</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">I already know the places I want to visit. Optimize the order and timing for me to ensure a stress-free journey.</p>
+</div>
+<div class="relative z-10 mt-8 flex justify-end">
+<button class="bg-transparent border border-primary text-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2">
+                            Add Places
+                            <span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Minimal for app flow) -->
+<footer class="bg-surface-dim mt-auto">
+<div class="w-full py-stack-md px-container-padding flex justify-between items-center border-t border-outline-variant max-w-[1200px] mx-auto">
+<span class="font-label-md text-label-md text-on-surface">© 2024 WayWise. Effortless Exploration.</span>
+<div class="flex gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:underline" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:underline" href="#">Terms</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:underline" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple chip selection toggle for demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.textContent === 'Forts' || btn.textContent === 'Food' || btn.textContent === 'Shopping' || btn.textContent === 'Photography' || btn.textContent === 'Nature' || btn.textContent === 'History' || btn.textContent === 'Culture') {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('chip-selected');
+                    if(this.classList.contains('chip-selected')) {
+                        this.classList.remove('text-on-surface-variant', 'border-outline-variant', 'hover:bg-surface-container');
+                    } else {
+                        this.classList.add('text-on-surface-variant', 'border-outline-variant', 'hover:bg-surface-container');
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

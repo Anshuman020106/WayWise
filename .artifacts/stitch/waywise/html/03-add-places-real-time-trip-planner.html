@@ -1,0 +1,352 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Compass Travel - Add Places</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#8ed1e0",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#626566",
+                        "surface-container-highest": "#e0e3e8",
+                        "outline-variant": "#bfc8cb",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "on-tertiary-fixed": "#181c1e",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-background": "#181c20",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#0d5e6b",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#454748",
+                        "tertiary": "#3b3f41",
+                        "secondary-fixed": "#e1e3e4",
+                        "primary-fixed": "#aaedfc",
+                        "surface-bright": "#f7f9ff",
+                        "on-surface": "#181c20",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "on-tertiary-container": "#c8cbce",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#8ed1e0",
+                        "surface": "#f7f9ff",
+                        "surface-tint": "#1d6774",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d7dadf",
+                        "background": "#f7f9ff",
+                        "surface-variant": "#e0e3e8",
+                        "on-primary-container": "#93d5e4",
+                        "tertiary-container": "#525659",
+                        "outline": "#6f797b",
+                        "inverse-surface": "#2d3135",
+                        "surface-container": "#ebeef3",
+                        "on-surface-variant": "#3f484b",
+                        "on-error": "#ffffff",
+                        "primary": "#004550",
+                        "surface-container-low": "#f1f4f9",
+                        "surface-container-high": "#e5e8ee",
+                        "secondary-container": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#5c5f60",
+                        "on-primary-fixed": "#001f25",
+                        "tertiary-fixed": "#e0e3e6",
+                        "on-secondary-fixed": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "container-padding": "32px",
+                        "timeline-offset": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .premium-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Subtle animated background mesh */
+        .bg-mesh {
+            background-color: #f7f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(193, 62%, 72%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(186, 100%, 79%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(189, 79%, 85%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(202, 100%, 88%, 0.1) 0px, transparent 50%);
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen bg-mesh flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-container-padding h-20 max-w-[1200px] mx-auto">
+<div class="flex items-center gap-6">
+<a class="font-headline-lg text-headline-lg text-primary tracking-tight" href="#">Compass</a>
+<div class="relative hidden md:block w-64 ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" style="font-size: 20px;">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm font-body-sm focus:ring-1 focus:ring-primary focus:bg-surface transition-all duration-300" placeholder="Search destinations..." type="text">
+</div>
+</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="text-primary border-b-2 border-primary pb-1 font-bold h-full flex items-center mt-1" href="#">Plan Trip</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Current Trip</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Trip Memory</a>
+</nav>
+<div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors duration-300 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    New Trip
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-container-padding py-stack-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Search & Discovery (col-span-7) -->
+<div class="lg:col-span-7 flex flex-col gap-stack-md">
+<div class="flex flex-col gap-unit">
+<h1 class="font-headline-lg text-headline-lg text-on-background">Curate Your Journey</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Discover and add extraordinary places to your itinerary.</p>
+</div>
+<!-- Search Area -->
+<div class="relative w-full group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary transition-colors duration-300">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded-xl py-4 pl-12 pr-4 font-body-md text-body-md text-on-surface shadow-sm focus:ring-2 focus:ring-primary-fixed focus:border-primary transition-all duration-300 hover:border-outline-variant" placeholder="Search for places (e.g., 'Amber Fort', 'City Palace')..." type="text">
+<button class="absolute inset-y-2 right-2 px-4 bg-surface-container-high hover:bg-surface-variant text-on-surface rounded-lg font-label-md text-label-md transition-colors duration-200 flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">tune</span>
+                    Filters
+                </button>
+</div>
+<!-- Categories -->
+<div class="flex gap-3 overflow-x-auto hide-scrollbar py-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm">All Recommendations</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant hover:bg-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-200">Historical Forts</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant hover:bg-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-200">Local Cuisine</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant hover:bg-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-200">Markets</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-surface-variant hover:bg-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-200">Museums</button>
+</div>
+<!-- Bento Grid Discovery -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md mt-4">
+<!-- Card 1 (Large Span) -->
+<div class="md:col-span-2 rounded-[24px] overflow-hidden relative group hover-lift premium-shadow bg-surface-container-lowest border border-surface-variant flex flex-col sm:flex-row h-auto sm:h-64">
+<div class="w-full sm:w-1/2 h-48 sm:h-full relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking, highly detailed view of a majestic sandstone fort complex glowing warm orange and red in the late afternoon sun. The architecture features intricate domes, sweeping arched gateways, and defensive walls snaking up a steep, rugged hill. The sky above is a clear, vibrant blue, contrasting with the earthy tones of the ancient structure. The lighting is golden hour, creating deep shadows and emphasizing the immense scale and premium, historical travel aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLGS0K4R4IcJtb0u6XHdH8uOKXdx-k_S_oKhv34pGj7Pim_V5sNE3BuzmQ2creAmF8J-f3CGU_cMUNjoJlGfGGM6onmqyoJ58_qYuidH7HWEQ3HTXA-dLV4wqXrtTjkbb3wYr8LtjyU0sP_kt3rKQKBFqP7nlrIANFZo54Z_TIu_Kb9jwVdp-MS57UcXqMz_kEgD5gpU6KUr15Jk8nnjg6AjZIjK1Yx0R4shCmSEgNSjBj3YUqHt_U">
+<div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">4.9</span>
+</div>
+</div>
+<div class="w-full sm:w-1/2 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Amber Fort</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-primary-container hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 20px;">favorite</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-4">A magnificent 16th-century fort built from pale yellow and pink sandstone, offering stunning views and intricate mirror work.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-surface-variant">Historical</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-surface-variant">Must See</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">schedule</span> 2-3 Hours
+                            </span>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-5 py-2 rounded-full font-label-md text-label-md transition-all duration-300 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span> Add
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="rounded-[20px] overflow-hidden relative group hover-lift premium-shadow bg-surface-container-lowest border border-surface-variant flex flex-col">
+<div class="w-full h-40 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An ornate, sprawling palace complex featuring a blend of Rajput and Mughal architecture. The facades are adorned with delicate balconies, sweeping courtyards, and vibrant, colorful frescoes. The scene is captured in bright, clear daylight with a modern, high-end travel photography aesthetic. Soft shadows emphasize the intricate carvings on the pink stone walls, conveying a sense of serene, effortless exploration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWHneksz3Gq2bWQl_aZigEOPLcY1be_LPyZsUoxJgRoWZuOT_wvEyBqFrCTOD8MV9R53zjz7IwhnF11kGcA2q826O4I5TVL5uqKPf1DHYxnL0TxdPDwjBVgDiOdwX3FLNKPHSgTijLXSwltaeOjEoowZN8Qmsk_f5M7LuYNYRfkcYQLJhL-C0vuSmXjRXpdQITSZVlTPiCleXbv-R-udNVDVCEBR2cSemToZec1ZQ4Y53FthdkLtf_">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">City Palace</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-3">A sprawling complex of courtyards, gardens, and buildings right in the center of the Old City.</p>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">4.8</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md transition-all duration-300 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span> Add
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="rounded-[20px] overflow-hidden relative group hover-lift premium-shadow bg-surface-container-lowest border border-surface-variant flex flex-col">
+<div class="w-full h-40 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A distinctive, multi-tiered architectural wonder built from red and pink sandstone, resembling a honeycomb. The facade is densely packed with hundreds of small, intricately carved windows and lattice work. Shot straight-on in soft morning light, creating a calm, minimalist composition that highlights the symmetry and premium feel of the historical structure against a clear sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJWfUQAYg5cINRbKQvF5wceecX22G80UVuKIo2PqleTT4ruCQvY-So3cuLcYw0pOOQ3C0uUZFppnFA0Xj8D-yd7yd1DChLGcHS7Cq8ohvMIgIPoXT5zNW4TYXrHI_F-eLFtyryZxmTksG0Vtv7zqMPQJmEpfs2tW1aIbFvKi0aOVuKUN4n9OWr9-VHgdIRYI7-w71TBWmL_2F9oG5UCsqrYzyclKnCsnMNCCxnUUP6PimSsHMqXYcU">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Hawa Mahal</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-3">The Palace of Winds, known for its iconic honeycomb-like facade built from red and pink sandstone.</p>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">4.7</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md transition-all duration-300 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span> Add
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 mt-2 rounded-xl border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors duration-200">
+                Load More Recommendations
+            </button>
+</div>
+<!-- Right Column: Your Selection (col-span-5) -->
+<div class="lg:col-span-5 relative mt-8 lg:mt-0">
+<div class="sticky top-28 glass-card rounded-[24px] p-6 flex flex-col h-[calc(100vh-160px)] min-h-[600px]">
+<div class="flex justify-between items-end mb-6 pb-4 border-b border-surface-variant">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background">Your Selection</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2 places added</p>
+</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Clear all</button>
+</div>
+<!-- Selected Places List -->
+<div class="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-4 pr-2">
+<!-- Selected Item 1 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 border border-surface-variant shadow-sm hover:border-outline transition-colors duration-200 flex gap-4 items-center cursor-grab active:cursor-grabbing">
+<div class="text-outline-variant cursor-grab">
+<span class="material-symbols-outlined" style="font-size: 24px;">drag_indicator</span>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="An ancient astronomical observatory featuring monumental geometric stone structures rising against a bright blue sky. The massive, sundial-like instruments are rendered in warm, sunlit masonry with a minimalist, clean aesthetic that fits perfectly into a modern luxury travel layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4cHn9qNMBSGHCKCd1b3NS1nkuCf-PEcCMqcI5PTN7mNnZniwXXB72RWq0G4luwVwAMxezVShO2uFT9XRnDvKLwTct5r1JDH9pP0n7zOfImENmF9UxEFbz_eEOMqidUOC29O69ONiNJ2Pq_jsROa6Z4CR0ziwYQg_DbCKDmAmPsBqbbEHvnI4rThASJaBiBJRp_UjUUuSWUvFj3t60WUqlseDlMaamMiWGXM_PU4LThQ05IHIcsvyj">
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate" style="font-size: 16px; line-height: 24px;">Jantar Mantar</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Historical • 1-2 Hours</p>
+</div>
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error flex items-center justify-center transition-colors duration-200 shrink-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+<!-- Selected Item 2 -->
+<div class="group bg-surface-container-lowest rounded-xl p-4 border border-surface-variant shadow-sm hover:border-outline transition-colors duration-200 flex gap-4 items-center cursor-grab active:cursor-grabbing">
+<div class="text-outline-variant cursor-grab">
+<span class="material-symbols-outlined" style="font-size: 24px;">drag_indicator</span>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A tranquil, sprawling botanical garden scene characterized by manicured green lawns, grand ancient trees, and neat, paved pathways. The setting is serene, bathed in soft, diffused light suggesting a calm, premium leisure experience, completely devoid of clutter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCigOvPwJQs1AJkgVs3RAj449ImPgClum5m0Bds44Pm128sMe4_siut0eRHSH-ijeMvy3NDnhZ43H5y_uUozj9ngyVADb-Q4Z5jlvbzHj865NgWvszSIPSjJFQNQJcoAGw1hFbb_9TdNhOXPTwi-E2MCNHY5ksMwOjSWTL9MzR2lYWTeNwB4yR6Wjn2HzeMAziLWLK7AHQ6594N39gFNf_FIWG0VUU8FmuiGi8BMYoouxMuANXzZcoE">
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate" style="font-size: 16px; line-height: 24px;">Albert Hall Museum</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Museum • 2-3 Hours</p>
+</div>
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error flex items-center justify-center transition-colors duration-200 shrink-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+<!-- Empty Drop Zone Hint (Optional visual feedback) -->
+<div class="border-2 border-dashed border-surface-variant rounded-xl p-6 flex flex-col items-center justify-center text-center opacity-50 mt-2">
+<span class="material-symbols-outlined text-outline-variant mb-2" style="font-size: 28px;">add_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Add more places to optimize your route</p>
+</div>
+</div>
+<!-- Fixed Bottom CTA -->
+<div class="pt-6 mt-4 border-t border-surface-variant">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md shadow-md hover:bg-primary-container transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 20px;">auto_awesome</span>
+                        Optimize &amp; Plan Trip
+                    </button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-3 text-[12px]">Compass AI will automatically map the best route.</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

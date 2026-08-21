@@ -1,0 +1,204 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Real Time Trip Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "surface-container-low": "#f1f4f9",
+                            "surface-dim": "#d7dadf",
+                            "on-primary-fixed": "#001f25",
+                            "outline-variant": "#bfc8cb",
+                            "on-background": "#181c20",
+                            "background": "#f7f9ff",
+                            "tertiary-fixed-dim": "#c4c7ca",
+                            "secondary-container": "#e1e3e4",
+                            "inverse-on-surface": "#eef1f6",
+                            "on-primary-container": "#93d5e4",
+                            "primary": "#004550",
+                            "secondary": "#5c5f60",
+                            "on-primary-fixed-variant": "#004e5a",
+                            "on-primary": "#ffffff",
+                            "primary-fixed-dim": "#8ed1e0",
+                            "primary-container": "#0d5e6b",
+                            "on-secondary-fixed": "#191c1d",
+                            "surface-bright": "#f7f9ff",
+                            "on-secondary": "#ffffff",
+                            "on-secondary-container": "#626566",
+                            "outline": "#6f797b",
+                            "on-tertiary-container": "#c8cbce",
+                            "tertiary-fixed": "#e0e3e6",
+                            "error-container": "#ffdad6",
+                            "on-error": "#ffffff",
+                            "on-secondary-fixed-variant": "#454748",
+                            "on-surface-variant": "#3f484b",
+                            "surface-variant": "#e0e3e8",
+                            "surface": "#f7f9ff",
+                            "secondary-fixed": "#e1e3e4",
+                            "surface-container-high": "#e5e8ee",
+                            "surface-container-highest": "#e0e3e8",
+                            "on-tertiary-fixed": "#181c1e",
+                            "error": "#ba1a1a",
+                            "surface-container": "#ebeef3",
+                            "tertiary-container": "#525659",
+                            "on-tertiary-fixed-variant": "#43474a",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-lowest": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "surface-tint": "#1d6774",
+                            "secondary-fixed-dim": "#c5c7c8",
+                            "on-surface": "#181c20",
+                            "primary-fixed": "#aaedfc",
+                            "inverse-surface": "#2d3135",
+                            "tertiary": "#3b3f41",
+                            "inverse-primary": "#8ed1e0"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "container-padding": "32px",
+                            "stack-lg": "48px",
+                            "timeline-offset": "64px",
+                            "stack-sm": "12px",
+                            "gutter": "24px",
+                            "unit": "8px",
+                            "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                            "label-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "headline-xl-mobile": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "headline-xl": ["Inter"],
+                            "headline-sm": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "headline-xl-mobile": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hero-pattern {
+            background-color: #f7f9ff;
+            background-image: radial-gradient(#d7dadf 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim docked full-width top-0 shadow-sm dark:shadow-none z-50 sticky">
+<div class="flex justify-between items-center w-full px-container-padding h-20 max-w-[1200px] mx-auto">
+<div class="flex items-center gap-gutter">
+<a class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim tracking-tight" href="#">Real Time Trip Planner</a>
+</div>
+<div class="hidden md:flex items-center gap-container-padding">
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-bold font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Plan Trip</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-medium font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Current Trip</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-medium font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Trip Memory</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors">New Trip</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow hero-pattern relative overflow-hidden flex items-center justify-center py-stack-lg md:py-32">
+<div class="max-w-[1200px] mx-auto px-container-padding w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+<!-- Text Content -->
+<div class="flex flex-col gap-stack-md max-w-xl">
+<h1 class="font-headline-xl text-headline-xl md:text-5xl text-on-primary-fixed leading-tight">
+                    Plan your day. <br>
+<span class="text-primary">Adapt as you travel.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Create a realistic day itinerary and update it automatically when your plans change. Effortless exploration powered by Smart Scheduling.
+                </p>
+<div class="flex flex-col sm:flex-row gap-stack-sm pt-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+                        Plan My Trip
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="bg-transparent text-primary border border-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+                        View Current Trip
+                    </button>
+</div>
+</div>
+<!-- Visual Component - Bento / Glassmorphism Concept -->
+<div class="relative w-full h-[500px] rounded-xl hidden lg:block">
+<!-- Abstract Map/Timeline Background -->
+<div class="absolute inset-0 bg-cover bg-center w-full h-full rounded-xl shadow-lg opacity-80 border border-outline-variant/30" data-alt="A serene, high-end travel map illustration. Minimalist design with soft white and off-white backgrounds, featuring a clean teal (primary color) timeline path winding through subtle topographic lines. Modern, airy light-mode aesthetic. High quality, premium travel journal feel. No text." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAf03PlULe8OIlJdqnkMB-wtIk5eY6nnbqS6KTaSq1hwS1gv9RT3iIZGRXXWdrVXzp8r13wwn5UOim5U3I2pH5b7ArzjBOCSj0eJD0Pq3KYQlmrsMIabjA6Zj7pqHjTtfG6TJpMvaM--zOokyc8qjvOvKH242i_Hbk-YZPmEO-15xBA1HCUIL72DubKQAihJA_WL_tBGgeDb5N70BHaK_nX4cESmW0DA4C5o0wDNjl_tf7FeuSWpxR5')"></div>
+<!-- Floating Glass Card 1 -->
+<div class="absolute top-10 left-10 w-64 bg-surface/80 backdrop-blur-md border border-outline-variant/50 rounded-xl p-4 shadow-[0px_8px_30px_rgba(0,0,0,0.08)]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">coffee</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Morning Coffee</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">09:00 AM</p>
+</div>
+</div>
+</div>
+<!-- Floating Glass Card 2 -->
+<div class="absolute top-1/2 right-10 -translate-y-1/2 w-72 bg-surface/90 backdrop-blur-md border border-outline-variant/50 rounded-xl p-4 shadow-[0px_8px_30px_rgba(0,0,0,0.08)] transform rotate-2">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">museum</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Modern Art Museum</p>
+<p class="font-body-sm text-body-sm text-primary font-medium">Smart Scheduling Active</p>
+</div>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 rounded-full"></div>
+</div>
+</div>
+<!-- Floating Status Pill -->
+<div class="absolute bottom-20 left-20 bg-secondary-container/90 backdrop-blur-md border border-outline-variant/30 rounded-full px-4 py-2 shadow-sm flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Optimized Plan Ready</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim dark:bg-inverse-surface w-full py-stack-md px-container-padding flex justify-between items-center border-t border-outline-variant mt-auto">
+<div class="font-label-md text-label-md text-on-surface">Real Time Trip Planner</div>
+<div class="font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface">© 2024 Compass Travel. Effortless Exploration.</div>
+<div class="flex gap-container-padding">
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-body-sm text-body-sm hover:underline" href="#">Privacy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-body-sm text-body-sm hover:underline" href="#">Terms</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-body-sm text-body-sm hover:underline" href="#">Support</a>
+</div>
+</footer>
+</body></html>

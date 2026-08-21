@@ -1,0 +1,268 @@
+/* ===== WayWise Design Tokens (from Stitch "Horizon Ethos" design system) ===== */
+:root {
+  /* Primary */
+  --primary: #004550;
+  --primary-container: #0d5e6b;
+  --on-primary: #ffffff;
+  --on-primary-container: #93d5e4;
+  --primary-fixed: #aaedfc;
+  --primary-fixed-dim: #8ed1e0;
+
+  /* Secondary */
+  --secondary: #5c5f60;
+  --secondary-container: #e1e3e4;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #626566;
+
+  /* Tertiary */
+  --tertiary: #3b3f41;
+  --tertiary-container: #525659;
+  --on-tertiary: #ffffff;
+
+  /* Surface */
+  --surface: #f7f9ff;
+  --surface-dim: #d7dadf;
+  --surface-bright: #f7f9ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f4f9;
+  --surface-container: #ebeef3;
+  --surface-container-high: #e5e8ee;
+  --surface-container-highest: #e0e3e8;
+  --surface-variant: #e0e3e8;
+  --surface-tint: #1d6774;
+
+  /* On-Surface */
+  --on-surface: #181c20;
+  --on-surface-variant: #3f484b;
+  --on-background: #181c20;
+  --background: #f7f9ff;
+
+  /* Outline */
+  --outline: #6f797b;
+  --outline-variant: #bfc8cb;
+
+  /* Error */
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+
+  /* Inverse */
+  --inverse-surface: #2d3135;
+  --inverse-on-surface: #eef1f6;
+
+  /* Spacing (8px unit) */
+  --unit: 8px;
+  --stack-sm: 12px;
+  --stack-md: 24px;
+  --stack-lg: 48px;
+  --gutter: 24px;
+  --container-padding: 24px;
+  --content-max-width: 1200px;
+  --timeline-offset: 64px;
+
+  /* Elevation */
+  --shadow-level-1: 0px 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-level-2: 0px 8px 30px rgba(0, 0, 0, 0.08);
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  color: var(--on-background);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===== Typography ===== */
+.text-headline-xl {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.text-headline-lg {
+  font-size: clamp(26px, 3.5vw, 38px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.text-headline-md {
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.text-headline-sm {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.text-label-md {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Material Symbols helper */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* ===== Scrollbar ===== */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.timeline-scroll::-webkit-scrollbar { width: 4px; }
+.timeline-scroll::-webkit-scrollbar-track { background: transparent; }
+.timeline-scroll::-webkit-scrollbar-thumb { background-color: var(--surface-dim); border-radius: 20px; }
+
+/* ===== Animations ===== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(-25%) translate(-50%, -50%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+  50% { transform: translateY(0) translate(-50%, -50%); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+}
+
+/* ===== Utilities ===== */
+.line-through { text-decoration: line-through; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Mobile overrides — clamp() handles scaling; only adjust specifics below sm */
+@media (max-width: 480px) {
+  .text-headline-xl {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .text-headline-lg {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  :root {
+    --container-padding: 16px;
+  }
+}
+
+/* ===== Micro-Interactions & Animations ===== */
+
+/* Page Entrance */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Base Button Interactive States */
+button {
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+/* Note: Button hover scale/lift is generally applied on specific button classes to avoid breaking icon buttons, 
+   but we add a generic click active state */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Input Focus States */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px var(--primary-fixed-dim);
+  border-color: var(--primary);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Accessible Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
