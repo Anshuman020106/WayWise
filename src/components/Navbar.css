@@ -1,0 +1,106 @@
+.navbar {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+.navbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  height: 80px;
+  gap: var(--gutter);
+}
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.navbar__logo-icon {
+  font-size: 32px;
+  color: var(--primary);
+}
+.navbar__logo-text {
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+.navbar__search {
+  display: none;
+  align-items: center;
+  background: var(--surface-container-low);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  flex: 1;
+  max-width: 280px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.navbar__search:focus-within {
+  background: var(--surface-container-lowest);
+  border-color: var(--primary);
+}
+.navbar__search-icon {
+  color: var(--on-surface-variant);
+  margin-right: 8px;
+  font-size: 20px;
+}
+.navbar__search-input {
+  background: transparent;
+  border: none;
+  width: 100%;
+  color: var(--on-background);
+}
+.navbar__search-input::placeholder {
+  color: var(--on-surface-variant);
+}
+.navbar__nav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+.navbar__link {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.navbar__link:hover {
+  color: var(--primary);
+}
+.navbar__link--active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 4px;
+  font-weight: 700;
+}
+.navbar__cta {
+  display: none;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: background 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.navbar__cta:hover {
+  background: var(--primary-container);
+}
+.navbar__mobile-menu {
+  display: flex;
+  color: var(--on-surface);
+}
+
+@media (min-width: 768px) {
+  .navbar__search { display: flex; }
+  .navbar__nav { display: flex; }
+  .navbar__cta { display: flex; }
+  .navbar__mobile-menu { display: none; }
+}

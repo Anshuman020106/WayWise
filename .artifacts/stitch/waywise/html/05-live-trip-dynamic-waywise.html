@@ -1,0 +1,338 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Compass Travel - Live Trip to Jaipur</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f1f4f9",
+                        "surface-dim": "#d7dadf",
+                        "on-primary-fixed": "#001f25",
+                        "outline-variant": "#bfc8cb",
+                        "on-background": "#181c20",
+                        "background": "#f7f9ff",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "secondary-container": "#e1e3e4",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-primary-container": "#93d5e4",
+                        "primary": "#004550",
+                        "secondary": "#5c5f60",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#8ed1e0",
+                        "primary-container": "#0d5e6b",
+                        "on-secondary-fixed": "#191c1d",
+                        "surface-bright": "#f7f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#626566",
+                        "outline": "#6f797b",
+                        "on-tertiary-container": "#c8cbce",
+                        "tertiary-fixed": "#e0e3e6",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#454748",
+                        "on-surface-variant": "#3f484b",
+                        "surface-variant": "#e0e3e8",
+                        "surface": "#f7f9ff",
+                        "secondary-fixed": "#e1e3e4",
+                        "surface-container-high": "#e5e8ee",
+                        "surface-container-highest": "#e0e3e8",
+                        "on-tertiary-fixed": "#181c1e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ebeef3",
+                        "tertiary-container": "#525659",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1d6774",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-surface": "#181c20",
+                        "primary-fixed": "#aaedfc",
+                        "inverse-surface": "#2d3135",
+                        "tertiary": "#3b3f41",
+                        "inverse-primary": "#8ed1e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "stack-lg": "48px",
+                        "timeline-offset": "64px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for Timeline */
+        .timeline-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background-color: #d7dadf;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar Component -->
+<nav class="bg-surface dark:bg-surface-container-low shadow-sm dark:shadow-none docked full-width top-0 z-50 flex-shrink-0">
+<div class="flex justify-between items-center w-full px-container-padding h-20 max-w-[1200px] mx-auto">
+<!-- Brand Logo -->
+<div class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim tracking-tight flex items-center gap-2"><span class="material-symbols-outlined fill text-[32px]">explore</span> WayWise</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex gap-8">
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">
+<span class="font-label-md text-label-md">Plan Trip</span>
+</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-bold opacity-80 scale-95 transition-all" href="#">
+<span class="font-label-md text-label-md">Current Trip</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">
+<span class="font-label-md text-label-md">Trip Memory</span>
+</a>
+</div>
+<!-- Trailing Action -->
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary-container transition-colors">
+                New Trip
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow flex overflow-hidden max-w-[1200px] mx-auto w-full">
+<!-- Left Column: Timeline (40%) -->
+<section class="w-2/5 flex flex-col h-full border-r border-outline-variant bg-surface">
+<!-- Top Action Bar -->
+<div class="px-container-padding py-stack-md border-b border-outline-variant bg-surface flex-shrink-0 flex justify-between items-end">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-background mb-1">Trip to Jaipur</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">October 24, 2024</p>
+</div>
+<button class="border border-error text-error font-label-md text-label-md px-4 py-2 rounded-full hover:bg-error-container transition-colors">
+                    End Trip
+                </button>
+</div>
+<!-- Plan Updated Banner (Hidden by default) -->
+<div class="hidden bg-primary-container text-on-primary-container px-container-padding py-3 font-body-sm text-body-sm flex items-center justify-between" id="update-banner">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">info</span> Itinerary updated</span>
+<button class="text-on-primary-container hover:opacity-70" onclick="document.getElementById('update-banner').classList.add('hidden')"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<!-- Vertical Timeline -->
+<div class="flex-grow overflow-y-auto timeline-scroll py-stack-md relative px-container-padding">
+<!-- Timeline Rail -->
+<div class="absolute left-[64px] top-stack-md bottom-stack-md w-[2px] bg-outline-variant/30"></div>
+<!-- Timeline Item 1: Completed -->
+<div class="relative flex mb-stack-lg group">
+<div class="w-[64px] flex-shrink-0 flex flex-col items-center pt-1 z-10">
+<div class="w-6 h-6 rounded-full bg-surface-variant border-2 border-outline-variant flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant font-bold">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10:00 AM</span>
+</div>
+<div class="ml-stack-md flex-grow">
+<div class="bg-surface-container-low border border-outline-variant/50 rounded-xl p-4 shadow-sm opacity-60 transition-opacity hover:opacity-100">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface-variant line-through">Jantar Mantar</h3>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">Completed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Astronomical observation site.</p>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2: Current -->
+<div class="relative flex mb-stack-lg group">
+<div class="w-[64px] flex-shrink-0 flex flex-col items-center pt-1 z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center mb-1 ring-4 ring-primary/20">
+<div class="w-2 h-2 rounded-full bg-on-primary"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">11:15 AM</span>
+</div>
+<div class="ml-stack-md flex-grow">
+<div class="bg-surface border-2 border-primary rounded-xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.08)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-primary">City Palace</h3>
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm animate-pulse">Current</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 relative z-10">Royal residence and museum complex.</p>
+<div class="flex gap-2 mt-2 relative z-10">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary-container transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">check</span> Mark Visited
+                                </button>
+<button class="flex-none border border-outline text-on-surface-variant font-label-md text-label-md px-3 py-2 rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center" onclick="document.getElementById('update-banner').classList.remove('hidden')" title="Skip">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3: Planned -->
+<div class="relative flex mb-stack-lg group">
+<div class="w-[64px] flex-shrink-0 flex flex-col items-center pt-1 z-10">
+<div class="w-6 h-6 rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center mb-1 group-hover:border-primary transition-colors">
+<div class="w-2 h-2 rounded-full bg-outline-variant group-hover:bg-primary transition-colors"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1:00 PM</span>
+</div>
+<div class="ml-stack-md flex-grow">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-background group-hover:text-primary transition-colors">Lunch</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Local Rajasthani cuisine.</p>
+<div class="flex gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex-1 border border-primary text-primary font-label-md text-label-md py-1.5 rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">edit</span> Edit
+                                </button>
+<button class="flex-none border border-outline text-on-surface-variant font-label-md text-label-md px-3 py-1.5 rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center" onclick="document.getElementById('update-banner').classList.remove('hidden')" title="Skip">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4: Next -->
+<div class="relative flex mb-stack-lg group">
+<div class="w-[64px] flex-shrink-0 flex flex-col items-center pt-1 z-10">
+<div class="w-6 h-6 rounded-full bg-surface border-2 border-outline-variant flex items-center justify-center mb-1 group-hover:border-primary transition-colors">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2:00 PM</span>
+</div>
+<div class="ml-stack-md flex-grow">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-shadow relative">
+<div class="absolute -left-[9px] top-1/2 w-4 h-4 bg-surface-container-lowest border border-outline-variant rotate-45 transform -translate-y-1/2 hidden md:block"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-background group-hover:text-primary transition-colors">Hawa Mahal</h3>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm">Next</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Palace of Winds.</p>
+<div class="flex gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="border border-outline text-on-surface-variant font-label-md text-label-md px-3 py-1.5 rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center" onclick="document.getElementById('update-banner').classList.remove('hidden')" title="Skip">
+<span class="material-symbols-outlined text-[16px]">close</span> Skip
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<div class="relative flex group mt-4"><div class="w-[64px] flex-shrink-0 flex flex-col items-center pt-1 z-10"><div class="w-6 h-6 rounded-full bg-surface border-2 border-dashed border-outline-variant flex items-center justify-center mb-1"></div></div><div class="ml-stack-md flex-grow"><button class="w-full py-4 border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-label-md hover:border-primary hover:text-primary hover:bg-primary/5 transition-all flex items-center justify-center gap-2" onclick="document.getElementById('add-place-modal').classList.remove('hidden')"><span class="material-symbols-outlined">add_location</span> Add Place</button></div></div></div>
+</section>
+<!-- Right Column: Map View (60%) -->
+<section class="w-3/5 h-full relative bg-surface-variant overflow-hidden">
+<!-- Simulated Map Background using placeholder and data-location -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A highly detailed, top-down view of a modern, clean digital map of Jaipur city. The style is premium and minimalist, featuring soft, desaturated colors like light greys, muted greens for parks, and subtle blues for water features. The map uses a light mode aesthetic consistent with a luxury travel application, focusing on clarity and elegant typography for street names, with a bright, serene atmosphere." data-location="Jaipur" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4_c7UbsZ37cR_pOCZTpOqXi8Rnch6SkAkEOtZvcAWrnPy-bySrbNza-pGnGW0EBBi59W-_o6Gj4I_57Y3ZXY3wQ7sfFKh2iHiQUKUC14Mo3JF46vZL_HFQ0RF3y9xhRxJkrIh3aqR8sDnRVhPwyBCND5SLVy4YEEvNae4P1Q0XCwHwERQioJ8iHJXqPpuXlAvr1ndMXTyFWm8l3oFdyJGKMZ-sOozJaXWnwn34-iQZoMFCPqic5Rq')"></div>
+<!-- Map Overlay UI -->
+<div class="absolute inset-0 pointer-events-none p-container-padding flex flex-col justify-between">
+<!-- Map Controls Top -->
+<div class="flex justify-end pointer-events-auto">
+<div class="bg-surface rounded-lg shadow-sm overflow-hidden flex flex-col border border-outline-variant">
+<button class="p-2 hover:bg-surface-variant transition-colors border-b border-outline-variant flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button class="p-2 hover:bg-surface-variant transition-colors flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+</div>
+</div>
+<!-- Map Controls Bottom -->
+<div class="flex justify-end pointer-events-auto">
+<button class="bg-surface p-3 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:bg-surface-variant transition-colors border border-outline-variant text-primary">
+<span class="material-symbols-outlined fill">my_location</span>
+</button>
+</div>
+</div>
+<!-- Interactive Map Elements (Simulated) -->
+<div class="absolute inset-0">
+<!-- Route Line (SVG Simulation) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<!-- Dashed line for planned route -->
+<path d="M 200 150 Q 250 250, 300 350 T 450 450 T 600 300" fill="none" opacity="0.6" stroke="#004550" stroke-dasharray="8 8" stroke-width="4"></path>
+<!-- Solid line for completed/current route -->
+<path d="M 150 100 Q 180 120, 200 150" fill="none" stroke="#004550" stroke-width="4"></path>
+</svg>
+<!-- Marker 1 (Completed) -->
+<div class="absolute top-[100px] left-[150px] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto">
+<div class="w-8 h-8 bg-surface-variant text-on-surface-variant rounded-full border-2 border-outline-variant flex items-center justify-center font-label-md text-label-md shadow-sm">1</div>
+</div>
+<!-- Marker 2 (Current) -->
+<div class="absolute top-[150px] left-[200px] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto z-20">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-full border-2 border-surface flex items-center justify-center font-headline-sm text-headline-sm shadow-md ring-4 ring-primary/20 animate-bounce">2</div>
+<!-- Tooltip -->
+<div class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-surface text-on-surface px-3 py-1.5 rounded-lg shadow-md border border-outline-variant font-label-sm text-label-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                        City Palace (Current)
+                    </div>
+</div>
+<!-- Current Location Dot -->
+<div class="absolute top-[160px] left-[210px] transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
+<div class="w-4 h-4 bg-surface-tint rounded-full border-2 border-surface shadow-sm"></div>
+</div>
+<!-- Marker 3 (Planned) -->
+<div class="absolute top-[350px] left-[300px] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto">
+<div class="w-8 h-8 bg-surface text-on-surface-variant rounded-full border-2 border-outline-variant flex items-center justify-center font-label-md text-label-md shadow-sm hover:border-primary transition-colors">3</div>
+</div>
+<!-- Marker 4 (Planned) -->
+<div class="absolute top-[450px] left-[450px] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto">
+<div class="w-8 h-8 bg-surface text-on-surface-variant rounded-full border-2 border-outline-variant flex items-center justify-center font-label-md text-label-md shadow-sm hover:border-primary transition-colors">4</div>
+</div>
+<!-- Marker 5 (Planned) -->
+<div class="absolute top-[300px] left-[600px] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer pointer-events-auto">
+<div class="w-8 h-8 bg-surface text-on-surface-variant rounded-full border-2 border-outline-variant flex items-center justify-center font-label-md text-label-md shadow-sm hover:border-primary transition-colors">5</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface border-t border-outline-variant py-4 px-container-padding flex-shrink-0"><div class="max-w-[1200px] mx-auto text-center font-body-sm text-body-sm text-on-surface-variant">© 2024 WayWise. Effortless Exploration.</div></footer><div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-on-background/40 backdrop-blur-sm p-4" id="add-place-modal"><div class="bg-surface w-full max-w-md rounded-xl shadow-lg overflow-hidden flex flex-col"><div class="p-6 border-b border-outline-variant flex justify-between items-start"><div><h2 class="font-headline-sm text-headline-sm text-on-background">Add a Place</h2><p class="font-body-sm text-body-sm text-on-surface-variant">Add another stop to your current trip.</p></div><button class="text-on-surface-variant hover:text-on-background" onclick="document.getElementById('add-place-modal').classList.add('hidden')"><span class="material-symbols-outlined">close</span></button></div><div class="p-6 space-y-4"><div class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span><input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none font-body-md" placeholder="Search for Amber Fort, museum, restaurant..." type="text"></div><div class="space-y-2"><div class="p-3 border border-outline-variant rounded-lg flex justify-between items-center hover:bg-surface-variant transition-colors"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">museum</span><div><p class="font-label-md text-on-background">Amber Fort</p><p class="font-label-sm text-on-surface-variant">Fortress | Jaipur</p></div></div><button class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm hover:bg-primary-container transition-colors" onclick="document.getElementById('add-place-modal').classList.add('hidden'); document.getElementById('update-banner').classList.remove('hidden')">+ Add</button></div><div class="p-3 border border-outline-variant rounded-lg flex justify-between items-center hover:bg-surface-variant transition-colors"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">restaurant</span><div><p class="font-label-md text-on-background">Laxmi Mishthan Bhandar</p><p class="font-label-sm text-on-surface-variant">Restaurant | Jaipur</p></div></div><button class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm hover:bg-primary-container transition-colors" onclick="document.getElementById('add-place-modal').classList.add('hidden'); document.getElementById('update-banner').classList.remove('hidden')">+ Add</button></div></div></div></div></div></body></html>
