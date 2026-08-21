@@ -3,7 +3,8 @@
   background: var(--surface-container-low);
 }
 .setup__container {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
+  width: 100%;
   margin: 0 auto;
   padding: var(--stack-lg) var(--container-padding);
 }
@@ -11,7 +12,7 @@
   margin-bottom: var(--stack-lg);
   text-align: center;
 }
-.setup__title { color: var(--primary); margin-bottom: 8px; }
+.setup__title { color: var(--primary); margin-bottom: 16px; }
 .setup__subtitle { color: var(--on-surface-variant); }
 
 .setup__grid {
@@ -129,22 +130,25 @@
 }
 
 .setup__option-card {
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: var(--shadow-level-1);
-  border: 1px solid rgba(191,200,203,0.3);
   position: relative;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  cursor: pointer;
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-level-1);
   overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
   min-height: 240px;
   justify-content: space-between;
-  cursor: pointer;
-  transition: box-shadow 0.3s;
 }
+
 .setup__option-card:hover {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-level-2);
+  border-color: var(--primary);
 }
 
 .setup__option-decoration {

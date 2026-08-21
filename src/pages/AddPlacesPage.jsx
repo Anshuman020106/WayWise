@@ -39,6 +39,8 @@ function AddPlacesPage({ onNavigate }) {
   const [activeCategory, setActiveCategory] = useState('All Recommendations')
   const [selected, setSelected] = useState(INITIAL_SELECTED)
 
+  const [toastMessage, setToastMessage] = useState('')
+
   const removeSelected = (id) => {
     setSelected((prev) => prev.filter((p) => p.id !== id))
   }
@@ -46,11 +48,18 @@ function AddPlacesPage({ onNavigate }) {
   const addPlace = (place) => {
     if (!selected.find((s) => s.name === place.name)) {
       setSelected((prev) => [...prev, { id: `s${Date.now()}`, name: place.name, category: place.tags?.[0] || 'Place', duration: place.duration || '1-2 Hours', image: place.image }])
+      setToastMessage(`✓ Added ${place.name} to trip`)
+      setTimeout(() => setToastMessage(''), 2500)
     }
   }
 
   return (
     <div className="addplaces">
+      {toastMessage && (
+        <div className="addplaces__toast text-label-md">
+          {toastMessage}
+        </div>
+      )}
       <div className="addplaces__container">
         {/* Left: Discovery */}
         <div className="addplaces__discovery">

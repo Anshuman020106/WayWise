@@ -56,7 +56,8 @@
   --stack-md: 24px;
   --stack-lg: 48px;
   --gutter: 24px;
-  --container-padding: 32px;
+  --container-padding: 24px;
+  --content-max-width: 1200px;
   --timeline-offset: 64px;
 
   /* Elevation */
@@ -115,52 +116,53 @@ img {
 
 /* ===== Typography ===== */
 .text-headline-xl {
-  font-size: 40px;
-  line-height: 48px;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.text-headline-lg {
+  font-size: clamp(26px, 3.5vw, 38px);
+  line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.text-headline-lg {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
 .text-headline-md {
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.3;
+  font-weight: 700;
 }
 .text-headline-sm {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 600;
 }
 .text-body-lg {
-  font-size: 18px;
-  line-height: 28px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
   font-weight: 400;
 }
 .text-body-md {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 15px;
+  line-height: 1.6;
   font-weight: 400;
 }
 .text-body-sm {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 1.55;
   font-weight: 400;
 }
 .text-label-md {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 16px;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
 .text-label-sm {
-  font-size: 12px;
+  font-size: 11px;
   line-height: 14px;
   font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 /* Material Symbols helper */
@@ -196,14 +198,71 @@ img {
 .line-through { text-decoration: line-through; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Mobile overrides */
-@media (max-width: 768px) {
+/* Mobile overrides — clamp() handles scaling; only adjust specifics below sm */
+@media (max-width: 480px) {
   .text-headline-xl {
     font-size: 30px;
     line-height: 38px;
   }
   .text-headline-lg {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 22px;
+    line-height: 30px;
+  }
+  :root {
+    --container-padding: 16px;
+  }
+}
+
+/* ===== Micro-Interactions & Animations ===== */
+
+/* Page Entrance */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Base Button Interactive States */
+button {
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+/* Note: Button hover scale/lift is generally applied on specific button classes to avoid breaking icon buttons, 
+   but we add a generic click active state */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Input Focus States */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px var(--primary-fixed-dim);
+  border-color: var(--primary);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Accessible Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

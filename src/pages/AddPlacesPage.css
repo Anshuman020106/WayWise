@@ -8,7 +8,8 @@
     radial-gradient(at 0% 100%, hsla(202,100%,88%,0.1) 0px, transparent 50%);
 }
 .addplaces__container {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
+  width: 100%;
   margin: 0 auto;
   padding: var(--stack-lg) var(--container-padding);
   display: grid;
@@ -109,7 +110,7 @@
   box-shadow: var(--shadow-level-1);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275), box-shadow 0.3s;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
 }
 .addplaces__card:hover {
   transform: translateY(-4px);
@@ -277,9 +278,11 @@
   display: flex;
   gap: 16px;
   align-items: center;
-  transition: border-color 0.2s;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s, border-color 0.2s;
 }
 .addplaces__selected-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-level-1);
   border-color: var(--outline);
 }
 .addplaces__drag-handle {
@@ -359,6 +362,29 @@
   color: var(--on-surface-variant);
   margin-top: 12px;
   font-size: 12px;
+}
+
+/* Toast Animation */
+@keyframes toastEnter {
+  0% { opacity: 0; transform: translate(-50%, 20px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  90% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+
+.addplaces__toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-level-2);
+  z-index: 1000;
+  pointer-events: none;
+  animation: toastEnter 2.5s forwards;
 }
 
 @media (min-width: 768px) {

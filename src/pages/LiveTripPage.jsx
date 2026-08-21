@@ -1,16 +1,18 @@
+import LiveMap from '../components/LiveMap'
 import { useState } from 'react'
 import './LiveTripPage.css'
 
 const TIMELINE_ITEMS = [
-  { id: 1, time: '10:00 AM', name: 'Jantar Mantar', description: 'Astronomical observation site.', status: 'completed' },
-  { id: 2, time: '11:15 AM', name: 'City Palace', description: 'Royal residence and museum complex.', status: 'current' },
-  { id: 3, time: '1:00 PM', name: 'Lunch', description: 'Local Rajasthani cuisine.', status: 'planned' },
-  { id: 4, time: '2:00 PM', name: 'Hawa Mahal', description: 'Palace of Winds.', status: 'next' },
+  { id: 1, time: '10:00 AM', name: 'Jantar Mantar', description: 'Astronomical observation site.', status: 'completed', coords: [26.9239, 75.8267], type: 'Attraction', icon: 'account_balance' },
+  { id: 2, time: '11:15 AM', name: 'City Palace', description: 'Royal residence and museum complex.', status: 'current', coords: [26.9255, 75.8236], type: 'Attraction', icon: 'museum' },
+  { id: 3, time: '1:00 PM', name: 'Lunch', description: 'Local Rajasthani cuisine.', status: 'planned', coords: [26.9200, 75.8270], type: 'Restaurant', icon: 'restaurant' },
+  { id: 4, time: '2:00 PM', name: 'Hawa Mahal', description: 'Palace of Winds.', status: 'next', coords: [26.9230, 75.8275], type: 'Attraction', icon: 'fort' },
 ]
 
 function LiveTripPage({ onNavigate }) {
   const [showBanner, setShowBanner] = useState(false)
   const [showModal, setShowModal] = useState(false)
+  const [isLiveMapActive, setIsLiveMapActive] = useState(false)
 
   const handleSkip = () => setShowBanner(true)
   const handleAddPlace = () => setShowModal(true)
@@ -124,8 +126,13 @@ function LiveTripPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* Map Panel */}
-      <section className="livetrip__map-panel">
+      {isLiveMapActive ? (
+        <section className="livetrip__map-panel">
+          <LiveMap timelineItems={TIMELINE_ITEMS} />
+        </section>
+      ) : (
+      <section className="livetrip__map-panel" onClick={() => setIsLiveMapActive(true)} style={{ cursor: 'pointer' }}>
+        {/* Map Panel */}
         <div
           className="livetrip__map-bg"
           style={{
@@ -161,6 +168,7 @@ function LiveTripPage({ onNavigate }) {
           </button>
         </div>
       </section>
+      )}
 
       {/* Add Place Modal */}
       {showModal && (

@@ -3,7 +3,7 @@
   background: var(--background);
 }
 .memory__container {
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
   padding: var(--stack-lg) 16px;
 }

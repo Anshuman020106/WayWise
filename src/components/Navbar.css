@@ -10,10 +10,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
+  max-width: var(--content-max-width);
+  width: 100%;
   margin: 0 auto;
   padding: 0 var(--container-padding);
-  height: 80px;
+  height: 72px;
   gap: var(--gutter);
 }
 .navbar__brand {
